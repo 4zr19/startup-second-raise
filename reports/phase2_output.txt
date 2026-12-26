@@ -1,0 +1,32 @@
+
+=== File checks ===
+filings: 679,908 in 60 files | repeated: 0 | dated outside their file's quarter: 0 | unreadable sale dates: 0
+
+=== From notices to first-time filers ===
+Tech startup notices         23,236
+One per company              15,197
+First-ever Form D filing     13,253
+Had raised more than $0      12,135
+Not an investment vehicle    12,094
+Not already SEC-registered   12,025
+
+=== Raised again within 24 months, by year of first notice ===
+       first_time_filers  raised_again  rate_%
+FILED                                         
+2016                1479           485    32.8
+2017                1411           466    33.0
+2018                1578           471    29.8
+2019                1421           444    31.2
+2020                1348           499    37.0
+2021                1727           520    30.1
+2022                1691           374    22.1
+2023                1370           292    21.3
+Total              12025          3551    29.5
+
+=== What if we had counted differently? ===
+Any later filing, amendments included (wrong)    4,837   40.2%
+Any later new notice                             3,951   32.9%
+Our rule: separate raise                         3,551   29.5%
+Stricter: sale 90+ days after first notice       3,367   28.0%
+
+Saved 12,025 companies to data\first_time_filers.csv

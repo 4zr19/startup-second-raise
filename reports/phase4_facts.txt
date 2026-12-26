@@ -1,0 +1,44 @@
+=== 1. Scramble a group of facts: how much ranking score is lost? (2022-2023) ===
+                             Basic model Stronger model
+Location and company type         +0.024         +0.022
+Investors and minimum cheque      +0.009         +0.019
+Amount raised and target          +0.012         +0.015
+Type of offering                  +0.020         +0.010
+Filing delay                      +0.001         +0.001
+Revenue answer                    +0.000         +0.000
+
+=== 2. Raise-again rate for each fact, then and now ===
+                                  2016-19 startups  2016-19 rate%  2022-23 startups  2022-23 rate%
+0-3 investors                               2550.0           25.7            1177.0           18.4
+4 or more investors                         3339.0           36.3            1884.0           23.9
+raised under $250k                          1914.0           23.8             705.0           17.2
+raised $250k or more                        3975.0           35.5            2356.0           23.1
+raised under 75% of target                  2534.0           28.3            1047.0           21.2
+raised 75%+ of target                       2965.0           36.2            1820.0           22.8
+no fixed target                              390.0           20.0             194.0           14.9
+has a minimum investment                    2141.0           26.7             965.0           20.0
+no minimum investment                       3748.0           34.6            2096.0           22.6
+accepts non-accredited investors             392.0           19.9             133.0           14.3
+accredited investors only                   5497.0           32.5            2928.0           22.1
+advertised publicly (506c)                   285.0           16.1             132.0           14.4
+not advertised                              5604.0           32.5            2929.0           22.1
+Delaware company                            4521.0           33.9            2655.0           22.7
+not Delaware                                1368.0           24.5             406.0           15.8
+LLC                                          979.0           24.4             267.0           15.4
+corporation                                 4910.0           33.1            2794.0           22.4
+revenue: declined to say                    4826.0           33.5            2667.0           22.6
+revenue: none                                563.0           19.7             218.0           15.6
+revenue: some                                453.0           27.2             165.0           15.8
+based in California                         1522.0           28.9             750.0           18.5
+based elsewhere                             4367.0           32.7            2311.0           22.8
+everyone: 31.7% then, 21.8% now
+
+=== 3. Was our simple rule just a bad pick? All 22 one-fact rules on 2022-2023 ===
+investors                 0.531
+amount_raised             0.529
+share_of_target_raised    0.528
+average_per_investor      0.525
+delaware                  0.523
+state                     0.522
+(chosen with hindsight, so this flatters the rules)
+models: {'Simple rule': 0.531, 'Basic model': 0.578, 'Stronger model': 0.583}

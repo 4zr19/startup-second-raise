@@ -1,0 +1,45 @@
+=== First-time tech startup filers, July to September 2026 ===
+Tech startup notices           753
+One per company                714
+First-ever Form D filing       553
+Had raised more than $0        522
+Not an investment vehicle      519
+Not already SEC-registered     515
+
+=== Top 10 ===
+ RANK                 ENTITYNAME STATEORCOUNTRY      FILED TOTALAMOUNTSOLD TOTALOFFERINGAMOUNT TOTALNUMBERALREADYINVESTED  SCORE
+    1      WithAI Research, Inc.             NY 2026-07-06         3978000             3978000                         57  0.524
+    2 OnPeak Weather Group, Inc.             CO 2026-09-02         3000000             3000000                          2  0.522
+    3      WALDEN ROBOTICS, INC.             MA 2026-07-15       302029487           305574110                         42  0.516
+    4       Ultra Robotics Corp.             NY 2026-08-21        57089457            62089507                         53  0.485
+    5         TechNovaTime, Inc.             NJ 2026-09-04         3260000             3260000                          6  0.483
+    6   General Cybernetics Corp             MA 2026-09-09        15306982            15306982                         36  0.474
+    7      Driven Ventures, Inc.             CO 2026-07-22         3257918             5508038                         26  0.473
+    8                 Thira Inc.             WA 2026-07-15        18549990            20999997                         15  0.473
+    9                 Fab2, Inc.             TX 2026-09-08       556021222           587997030                         89  0.471
+   10            Qualitate, Inc.             NY 2026-08-18        31852498            31852498                         36  0.470
+scores: 1st 0.524, 10th 0.470, 11th 0.469, 20th 0.457, middle 0.300
+
+=== How did a 'top 10 of the quarter' do in our 2022-2023 test? ===
+Q
+2022Q1    3
+2022Q2    3
+2022Q3    3
+2022Q4    2
+2023Q1    6
+2023Q2    1
+2023Q3    2
+2023Q4    2
+Freq: Q-DEC
+total 22 of 80 (27.5%); all startups 21.8%
+
+=== Would a differently trained model pick the same ten? ===
+basic model, learned from 2016-2023: 5 of 10 also in its top 10, 10 in its top 50
+stronger model, learned from 2016-2019: 1 of 10 also in its top 10, 7 in its top 50
+
+=== Do 2026 startups look like the ones the model learned from? ===
+                    2016-19    2026 Q3
+median raised $   750000.00  350000.00
+median investors       5.00       3.00
+Delaware share         0.77       0.85
+LLC share              0.17       0.08

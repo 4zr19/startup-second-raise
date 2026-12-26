@@ -1,0 +1,2 @@
+=== Independent recount from the raw files ===
+companies 12,025 | raised again 3,551 | labels that disagree 0 | companies with any earlier filing 0

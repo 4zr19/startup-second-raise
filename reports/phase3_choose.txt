@@ -1,0 +1,29 @@
+Using 2016-2019 only: 5,889 companies, 31.7% raised again
+Each option learns from earlier years and is scored on 2018, then 2019.
+
+SIMPLE RULE: best single fact (ranking score; 0.500 = guessing)
+investors                 0.575
+amount_raised             0.565
+share_of_target_raised    0.565
+minimum_investment        0.558
+average_per_investor      0.546
+revenue                   0.545
+delaware                  0.543
+amount_sought             0.543
+
+BASIC MODEL (logistic regression), by caution setting
+1       0.6270
+10      0.6275
+100     0.6308
+1000    0.6267
+
+STRONGER MODEL (boosted decision trees), best settings first
+leaves  trees  min_leaf
+6       60     100         0.6308
+12      60     100         0.6290
+6       150    100         0.6287
+3       150    100         0.6285
+6       60     30          0.6279
+
+Locked in: {'rule_fact': 'investors', 'alpha': 100, 'strong': [6, 60, 100]}
+Cheat check: with answers shuffled, the stronger model scores 0.479 (should be near 0.500)

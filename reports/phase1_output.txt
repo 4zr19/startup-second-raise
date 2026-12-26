@@ -1,0 +1,79 @@
+
+=== 1. Filings per quarter ===
+         filings  new_notices  amendments first_filed last_filed
+QUARTER                                                         
+2019q1     12242         6751        5491  2019-01-02 2019-03-29
+2019q2     11679         7032        4647  2019-04-01 2019-06-28
+2019q3     10906         6883        4023  2019-07-01 2019-09-30
+2019q4     10977         6842        4135  2019-10-01 2019-12-31
+2020q1     12703         7211        5492  2020-01-02 2020-03-31
+2020q2     10202         5951        4251  2020-04-01 2020-06-30
+2020q3     10856         6773        4083  2020-07-01 2020-09-30
+2020q4     12328         8191        4137  2020-10-01 2020-12-31
+2021q1     14880         9273        5607  2021-01-04 2021-03-31
+2026q3     15952        10291        5661  2026-07-01 2026-09-30
+Duplicate filing numbers: 0 | test filings: 0 | form type and amendment box disagree: 0
+
+=== 2. The filter, step by step (all 10 quarters) ===
+                                                  step  2019q1  2026q3  all_10
+                                           All filings   12242   15952  122725
+                    New notices only (drop amendments)    6751   10291   75198
+                                 Drop investment funds    4063    3777   40237
+                     Drop real estate and construction    3040    2911   30882
+                            Keep technology industries     984    1038    9983
+                         Drop mergers and acquisitions     960    1008    9693
+                    Keep companies 5 years old or less     704     759    7008
+Keep corporations and LLCs (drop partnerships, trusts)     691     753    6904
+
+=== 3. Tech startups left, per quarter ===
+         filings  companies
+QUARTER                    
+2019q1       691        665
+2019q2       756        722
+2019q3       689        665
+2019q4       704        672
+2020q1       635        589
+2020q2       603        581
+2020q3       646        606
+2020q4       695        670
+2021q1       732        700
+2026q3       753        714
+
+=== 4. What tech startups tell us on the form ===
+INDUSTRYGROUPTYPE
+Other Technology      95.9
+Computers              3.0
+Telecommunications     1.1 
+
+ENTITYTYPE
+Corporation                  87.4
+Limited Liability Company    12.6 
+
+REVENUERANGE
+Decline to Disclose           84.1
+No Revenues                    8.2
+$1 - $1,000,000                5.8
+$1,000,001 - $5,000,000        0.9
+Not Applicable                 0.6
+$5,000,001 - $25,000,000       0.2
+Over $100,000,000              0.1
+$25,000,001 - $100,000,000     0.0 
+
+States (top 6, %): {'CA': 24.2, 'NY': 10.8, 'TX': 5.8, 'MA': 5.5, 'WA': 5.0, 'FL': 4.1}
+      TOTALAMOUNTSOLD TOTALNUMBERALREADYINVESTED
+count           6,904                      6,904
+min                 0                          0
+25%           149,626                          1
+50%         1,000,000                          5
+75%         4,034,494                         12
+max     2,197,699,985                     50,000
+Offering size 'Indefinite': 479 | first sale not yet happened: 462 | nothing sold yet: 515 of 6904
+
+=== 5. Trial run: 2019 Q1 tech startups, did they file again within 24 months? ===
+Companies in the trial group: 665
+Any later filing, amendments included:        274  (41.2%)
+Only amendments, no new notice:                55  (8.3%)
+Any later NEW notice:                         219  (32.9%)
+New notice whose first sale came afterwards:  197  (29.6%)
+Days to that next notice: {'count': 197.0, 'mean': 358.0, 'std': 176.0, 'min': 9.0, '10%': 120.0, '25%': 215.0, '50%': 354.0, '75%': 492.0, '90%': 594.0, 'max': 729.0}
+Amendments that link back to an earlier filing: 100.0%

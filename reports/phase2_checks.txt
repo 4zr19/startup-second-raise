@@ -1,0 +1,53 @@
+=== A. Dataset ===
+rows 12,025 | repeated companies 0 | founded before 2011: 0 | first sale after filing date: 0 | no first-sale date: 51
+amount sold, percentiles: {0.01: '$3,443', 0.25: '$200,000', 0.5: '$1,036,432', 0.75: '$3,672,245', 0.99: '$42,000,000', 1.0: '$2,625,000,000'}
+
+=== B. Is the 2022-2023 drop real? Rate by half-year and by waiting time ===
+         filers  within_6mo_%  within_12mo_%  within_24mo_%
+FILED                                                      
+2016 H1     783           5.0           15.5           31.2
+2016 H2     696           6.2           16.2           34.6
+2017 H1     714           4.8           13.9           31.5
+2017 H2     697           5.0           16.9           34.6
+2018 H1     821           4.9           14.3           29.0
+2018 H2     757           5.4           15.2           30.8
+2019 H1     708           4.0           14.3           29.7
+2019 H2     713           4.3           13.0           32.8
+2020 H1     631           4.6           14.4           35.3
+2020 H2     717           7.9           20.9           38.5
+2021 H1     782           6.5           18.7           33.8
+2021 H2     945           5.7           13.9           27.1
+2022 H1     925           5.0           11.6           23.5
+2022 H2     766           4.6            9.1           20.5
+2023 H1     676           3.4           10.5           23.2
+2023 H2     694           2.3            6.9           19.5
+all new notices per quarter, 2023 Q4 to 2025 Q4 (a gap would break the answers):
+{Period('2023Q4', 'Q-DEC'): 7714, Period('2024Q1', 'Q-DEC'): 7939, Period('2024Q2', 'Q-DEC'): 8254, Period('2024Q3', 'Q-DEC'): 8025, Period('2024Q4', 'Q-DEC'): 8505, Period('2025Q1', 'Q-DEC'): 8671, Period('2025Q2', 'Q-DEC'): 7773, Period('2025Q3', 'Q-DEC'): 8971, Period('2025Q4', 'Q-DEC'): 9302}
+
+=== C. Same name and state under a different SEC number ===
+possibly not first-time: 59 (0.5%) | possibly missed later raise: 12 (0.1%)
+
+=== D. 10 random companies marked 'raised again' ===
+              ENTITYNAME      FILED  TOTALAMOUNTSOLD             N_ENTITYNAME NEXT_FIRST_SALE NEXT_FILED N_TOTALAMOUNTSOLD
+           AstrumU, Inc. 2018-02-02          1400000            AstrumU, Inc.      2018-11-26 2018-12-11            700000
+            LIFT AI, LLC 2019-10-03           657000      LIFT VENTURES, INC.      2020-10-20 2020-11-03            675000
+               CO6, Inc. 2020-06-01          3050018                CO6, Inc.      2022-04-28 2022-05-09           2299994
+         HandsDown, Inc. 2021-12-21           185000          HandsDown, Inc.      2022-10-05 2023-06-20            200000
+         Plena Data Inc. 2020-07-14          1500000          Plena Data Inc.      2021-08-18 2021-08-26          10000000
+         Bridge It, Inc. 2018-01-24          1000000          Bridge It, Inc.      2018-02-14 2018-03-01            677500
+     AppBrilliance, Inc. 2020-01-10           150000      AppBrilliance, Inc.      2021-07-20 2021-11-16           3500000
+       addapptation Inc. 2020-05-06           620000        addapptation Inc.      2021-07-26 2021-07-27           2548896
+Flightpath Software Inc. 2022-05-12           170000 Flightpath Software Inc.      2023-11-02 2023-11-09            165000
+           Cobomba, Inc. 2020-06-04           475000            Cobomba, Inc.      2021-07-29 2021-08-13           1617828
+
+=== E. 8 random companies marked 'no', with later filings if any ===
+Jipe, Corp                         first 2022-09-23 -> nothing
+Tempus Ex Machina, Inc.            first 2021-11-01 -> nothing
+Strive Talent Inc.                 first 2018-02-12 -> D/A filed 2018-02-15, sale 2017-12-01
+Preempt Security, Inc.             first 2016-01-06 -> D filed 2018-02-21, sale 2018-02-06
+Haddock App Inc.                   first 2022-11-07 -> nothing
+Swishh Inc.                        first 2017-11-01 -> nothing
+Checkpoint AI, Inc.                first 2019-02-07 -> D filed 2021-10-04, sale 2021-09-17
+ECONOME, INC.                      first 2016-01-15 -> D filed 2016-01-26, sale 2015-08-12
+
+'No' companies that filed a new notice after the 24 months: 1,352 (16.0% of the 'no' group)

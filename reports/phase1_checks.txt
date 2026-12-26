@@ -1,0 +1,63 @@
+######## CHECKS ########
+
+--- A. 20 random 'tech startups' (are these really startups?)
+                     ENTITYNAME STATEORCOUNTRY                ENTITYTYPE TOTALAMOUNTSOLD QUARTER
+                    Symba, Inc.             CA               Corporation          275000  2020q3
+                MARA Labs, Inc.             CA               Corporation          249999  2019q1
+           Great Recruiters LLC             MI Limited Liability Company          485000  2020q3
+          More Technologies LLC             AR Limited Liability Company            5000  2020q1
+   ProvenAir Technologies, Inc.             IL               Corporation          487500  2026q3
+       Hippo Technologies, Inc.             NY               Corporation          100750  2020q4
+             Overwatch.ID, Inc.             CO               Corporation           60000  2019q3
+               Giralus App Corp             CO               Corporation           50000  2026q3
+                  SunlytiX, LLC             CO Limited Liability Company          100001  2020q2
+         Baboon Mega Corp, Inc.             NY               Corporation          933718  2019q4
+                    Chiper Inc.             F8               Corporation        11725000  2019q4
+                      Click Inc             OR               Corporation           35000  2019q1
+                 Apna Time Inc.             MO               Corporation         8000000  2020q3
+                     Fold, Inc.             CA               Corporation          750000  2019q3
+                  Tribe XR Inc.             CA               Corporation         2394547  2020q4
+             InfluenceInk, Inc.             OR               Corporation         2500000  2019q4
+                       Roo Inc.             NY               Corporation        10260000  2019q2
+Evolve Additive Solutions, Inc.             MN               Corporation        18999977  2019q1
+                ZenSports, Inc.             CA               Corporation          125000  2019q1
+                    Humen, Inc.             CA               Corporation         1000000  2019q1
+
+--- B. Names that look like one-off investment vehicles
+broad word list: 301 (4.4%); strict: 22 (0.3%)
+['ARC SERIES ONE, LLC', 'Mink Fund V LLC', 'ThreatLandscape Investor LLC', 'Seaside Boulevard Fund I', 'Chisos Early Opportunity Fund, LLC', 'Brandywine, a series of Smores Classic Funds LLC', 'OG SPV 1 Inc', 'BVTA INVESTORS, LLC', 'Bambu Investors LLC', 'Ember Fund Inc', 'Tech Pioneers Fund SPV II, LLC', 'Tech Pioneers Fund SPV IV, LLC']
+
+--- C. 12 random 'separate later raises' (first notice vs next notice)
+           ENTITYNAME  FILED_1st FIRST_SALE_1st TOTALAMOUNTSOLD_1st              FILE_NUM_1st FILED_next FIRST_SALE_next TOTALAMOUNTSOLD_next             FILE_NUM_next
+      Cove Tool, Inc. 2019-02-13     2018-11-08              749995 021-332781                2020-10-14      2020-10-08              5000005 021-377846               
+       HarperDB, Inc. 2019-01-09     2018-12-11              200000 021-330012                2019-03-27      2019-03-12              4020849 021-335741               
+   Redfish Labs, Inc. 2019-03-22     2019-03-08            12409984 021-335516                2019-09-11      2019-08-29              1513494 021-348485               
+        Tempest, Inc. 2019-03-13     2019-02-26             1500000 021-334784                2019-09-20      2019-09-06             10248468 021-349299               
+    Rocket Dollar Inc 2019-03-28     2019-03-15             3201709 021-335960                2019-12-23      2019-12-06               417062 021-356246               
+   WWF Holdings, Inc. 2019-01-30     2019-01-23              500000 021-331748                2019-07-29      2019-07-25               100000 021-345204               
+  Patriot Software Co 2019-01-04     2018-12-13             2166515 021-329664                2019-02-01      2019-01-17              2887615 021-331970               
+ Dev/Con Detect, Inc. 2019-01-18     2018-11-19             4544316 021-330923                2020-05-21      2020-05-07              1039802 021-367499               
+          Mobiati LLC 2019-02-14            NaT                   0 021-332896                2020-06-25      2020-06-15              1000000 021-369656               
+   Ubiquitilink, Inc. 2019-01-10     2018-12-14             4465000 021-330108                2019-07-10      2019-05-30              5250000 021-343869               
+Boom Technology, Inc. 2019-01-04     2018-12-20            99606702 021-329683                2020-04-30      2020-04-17              3131868 021-366075               
+      Hi Marley, Inc. 2019-02-04     2019-01-22             8748688 021-332043                2020-03-20      2020-03-05              7999996 021-363319               
+same SEC file number on both notices: 0 | next notice within 90 days: 11 of 197
+
+--- D. Later new notices that did NOT count as separate
+companies: 22 | same first-sale date as first notice: 5 | no sale date yet: 12
+
+--- E. Were the 2019 Q1 companies really first-time filers?
+CIK cut-off 1763621: registered with the SEC before January 2019: 322 of 665 (48%)
+raise-again rate: newly registered 23.9%, registered earlier 35.7%
+
+--- F. Same check inside our own window: 2021 Q1 tech startups
+248 of 700 (35%) had already filed during 2019-2020
+
+--- G. How late are first notices? (days from first sale to filing)
+{'count': 6442.0, 'mean': 60.0, 'std': 153.0, 'min': 0.0, '25%': 12.0, '50%': 15.0, '75%': 25.0, '90%': 129.0, 'max': 1764.0} | over 15 days: 38%
+
+--- H. First notices with nothing raised yet ($0 sold)
+72 of 665 had sold $0; 11 of those are among the 197 'raised again'
+rate if we require money raised the first time: 186 of 593 (31.4%)
+and also newly registered: 72 of 285 (25.3%)
+
