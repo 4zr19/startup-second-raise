@@ -3,3 +3,4 @@ data/
 __pycache__/
 # The website stays on this computer only
 website/
+.claude/
