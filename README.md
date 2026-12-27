@@ -56,7 +56,7 @@ Then run these in order, each with `.\.venv\Scripts\python.exe`:
 | Build the dataset | `scripts/phase2_data.py` |
 | Choose settings, then test | `scripts/phase3_model.py choose`, then `scripts/phase3_model.py test` |
 | Stress-test the result | `scripts/phase4_results.py verdict`, `strict` and `facts` |
-| Rank recent filers | `scripts/phase5_score.py` |
+| Rank recent filers | `scripts/phase5_score.py`, then `scripts/phase8_more_checks.py small` |
 | Make the fact sheets | `scripts/phase5_sheets.py`, then `scripts/make_pdf.ps1` (needs Microsoft Word) |
 
 To repeat the extra-data test, run `scripts/phase6_data.py`, then `scripts/phase6_model.py choose`,

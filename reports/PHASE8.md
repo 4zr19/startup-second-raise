@@ -95,8 +95,7 @@ Top 10 of the 369 first-time filers under $2 million, July to September 2026:
 
 - The model scores and their order are unchanged. Larger raises were only filtered out.
 - The scores are close: 10th place scored 0.413 and 11th scored 0.411.
-- The fact sheets and website still show the old ten. They will be updated in Part 2, after
-  each new filing is checked on sec.gov.
+- The [fact sheets](PHASE5.md) now show these ten. Each filing was checked on sec.gov.
 
 ## 4. Venture funding, for context
 
