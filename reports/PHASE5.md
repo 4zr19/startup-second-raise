@@ -3,6 +3,9 @@
 **Result: ten one-page fact sheets for the top-ranked first-time tech startup filers
 of July to September 2026, the newest SEC data we have.**
 
+**Later update:** [Phase 8](PHASE8.md) moved the reading list to first raises under $2 million.
+The sheets below still show the original ten.
+
 - [Word file](fact_sheets/Top10_Fact_Sheets.docx): type your opinions here
 - [PDF copy](fact_sheets/Top10_Fact_Sheets.pdf): for reading or printing
 

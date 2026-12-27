@@ -42,3 +42,4 @@ for my OK.
 | 5. Fact sheets | Done: ten one-page sheets, opinion boxes blank for me ([report](reports/PHASE5.md)) |
 | 6. More data (added later) | Done: director counts helped a little on 2024 startups; promising, not proven ([report](reports/PHASE6.md)) |
 | 7. Outside data (added later) | Done: grants and Y Combinator cover too few startups to help ([report](reports/PHASE7.md)) |
+| 8. Extra checks (added later) | Done: 36 months, 95% ranges, raises under $2M, venture totals ([report](reports/PHASE8.md)) |

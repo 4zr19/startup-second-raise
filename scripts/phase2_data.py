@@ -63,15 +63,15 @@ def first_time_filers(filings, links, start, end):
     return c, funnel
 
 
-def later_filings(first, filings, links):
-    """Everything each company filed after its first notice, within 24 months."""
+def later_filings(first, filings, links, months=24):
+    """Everything each company filed after its first notice, within 24 months (or as many as asked)."""
     later = links.merge(first[["CIK", "ACCESSIONNUMBER", "FILED"]], on="CIK",
                         suffixes=("", "_1ST"))
     later = later.rename(columns={"FILED": "FILED_1ST"})
     later = later[later.ACCESSIONNUMBER != later.ACCESSIONNUMBER_1ST]
     later = later.merge(filings.drop(columns="CIK"), on="ACCESSIONNUMBER")
     return later[(later.FILED >= later.FILED_1ST)
-                 & (later.FILED <= later.FILED_1ST + pd.DateOffset(months=24))]
+                 & (later.FILED <= later.FILED_1ST + pd.DateOffset(months=months))]
 
 
 def separate_raises(later):

@@ -1,0 +1,26 @@
+=== Shares that raised again (95% range) ===
+all 2022-2023 test startups     21.8% (20.3% to 23.3%)  of 3,061
+Simple rule, its top 10%        22.2% (17.9% to 27.2%)  about 68 of 306
+Basic model, its top 10%        29.4% (24.6% to 34.7%)  about 90 of 306
+Stronger model, its top 10%     29.4% (24.6% to 34.7%)  about 90 of 306
+basic model, top 10 per quarter 27.5% (18.9% to 38.1%)  22 of 80
+
+=== Ranking score on 2022-2023 (0.5 = coin flip), 2,000 re-draws ===
+Simple rule     0.531 (0.507 to 0.555)
+Basic model     0.578 (0.555 to 0.602)
+Stronger model  0.583 (0.557 to 0.607)
+
+=== Lead over the simple rule ===
+ranking score: basic +0.047 (+0.026 to +0.068), stronger +0.052 (+0.030 to +0.074)
+top-10% share: basic +0.072 (+0.022 to +0.111), stronger +0.072 (+0.022 to +0.118)
+
+=== Raised again within 24 months, by year of first filing ===
+2016  32.8% (30.4% to 35.2%)  of 1,479
+2017  33.0% (30.6% to 35.5%)  of 1,411
+2018  29.8% (27.6% to 32.2%)  of 1,578
+2019  31.2% (28.9% to 33.7%)  of 1,421
+2020  37.0% (34.5% to 39.6%)  of 1,348
+2021  30.1% (28.0% to 32.3%)  of 1,727
+2022  22.1% (20.2% to 24.2%)  of 1,691
+2023  21.3% (19.2% to 23.6%)  of 1,370
+all   29.5% (28.7% to 30.4%)  of 12,025

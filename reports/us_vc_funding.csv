@@ -1,0 +1,12 @@
+# US venture capital deals. Source: NVCA 2025 Yearbook, page 12, table "U.S. as a % of Global VC Deal Flow by Year".
+# Data provided by PitchBook. https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf
+year,us_deal_value_billion_usd,us_deal_count
+2016,83.8,11223
+2017,91.0,12035
+2018,146.7,12772
+2019,153.8,13842
+2020,175.0,14002
+2021,356.3,19427
+2022,233.2,18092
+2023,165.1,14765
+2024,215.4,14320

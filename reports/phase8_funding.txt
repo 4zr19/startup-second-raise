@@ -1,0 +1,15 @@
+US venture funding, NVCA 2025 Yearbook page 12 (data provided by PitchBook).
+Raise-again rates are by year of FIRST filing; 2023 is January to September.
+Context only: this doesn't show that funding caused the drop.
+
+      us_deal_value_billion_usd  us_deal_count  raised again, 24 mo %  raised again, 36 mo %
+year                                                                                        
+2016                       83.8          11223                   32.8                   39.7
+2017                       91.0          12035                   33.0                   38.8
+2018                      146.7          12772                   29.8                   36.4
+2019                      153.8          13842                   31.2                   38.7
+2020                      175.0          14002                   37.0                   42.7
+2021                      356.3          19427                   30.1                   35.6
+2022                      233.2          18092                   22.1                   28.4
+2023                      165.1          14765                   21.6                   28.5
+2024                      215.4          14320                      -                      -
