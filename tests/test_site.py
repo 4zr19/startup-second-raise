@@ -92,8 +92,49 @@ check(all([x[0] for x in c["top"]] == ["Raised so far", "Investors so far", "Dat
       "raise, investors and date come first")
 check(not re.search(r"\(?\d{3}\)?[ -]\d{3}-\d{4}\b", raw), "nothing that looks like a phone number")
 
-# Works if the folder is published on its own
 links = re.findall(r'(?:href|src)="([^"]+)"', page)
+
+# My take, the name and the last details
+TAKE = """I don't believe in investing based on this list. The model ranks the data without understanding the idea of
+the company or the people behind it. For most of them, I couldn't really tell either whether it would be a good company
+or not. One example is Quick Custom Intelligence. Using only its first filing, the model ranked it 8th of 369.
+28 days after that filing, the company filed for another
+$13.4 million, more than the first raises of the other nine combined. So by this project's rule, the model got this one
+right, but partly for the wrong reason. The form says the company was formed in 2026, when the business really started in
+2020. Although the data did give some results, it's not enough. The idea and the people behind it matter more, and you
+only learn that by hearing the pitch."""
+plain = re.sub(r"\s+([,.])", r"\1", visible.replace("\u2019", "'"))
+check(" ".join(TAKE.split()) in plain, "My take matches the approved text word for word")
+check(page.index('id="names"') < page.index('id="takeTitle"') < page.index("<footer"), "My take comes right after the ten companies")
+raised = listed.TOTALAMOUNTSOLD.astype(float)
+qci = listed.CIK.astype(int) == 2144112
+check(int(listed.RANK[qci].iloc[0]) == 8 and raised[~qci].sum() == 5_580_000 < 13_382_776,
+      "ranked 8th, and the other nine add up to $5,580,000, less than $13,382,776")
+check(re.search(r'000214411226000002/[^"]*">\$13\.4 million<', page) and re.search(r'globenewswire[^"]*">started in 2020<', page),
+      "$13.4 million and 2020 link to their sources")
+later = [c for c in C if c["later"]]
+check([c["name"] for c in later] == ["Quick Custom Intelligence, Inc."] and later[0]["later"][0] ==
+      "Filed for another $13.4 million on August 11, 2026. It's a separate filing, but it could be part of the same deal.",
+      "the second filing appears on that company's sheet only")
+pdf_text = " ".join(" ".join(x.get_text() for x in pymupdf.open(SITE / "fact_sheets.pdf")).split())
+gone = ("My opinion", "Saved only in this browser", "What I took from this", "localStorage", "<textarea")
+check(not [g for g in gone if g.lower() in (page + pdf_text).lower()], "no opinion boxes or browser note in the site or PDF")
+quick = report("phase9_quick_second_filings.txt")
+check("252 (7.1%)" in quick and "28.8% (24.0% to 34.1%), 88 of 306" in quick and "20.6% (19.3% to 22.1%)" in quick
+      and "28.8% of the model's top picks raised again, against 20.6% overall (added later)" in plain
+      and "first Form D isn't always its first raise" in plain, "both new limits are there and match the Phase 9 report")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+check("<title>Second Raise" in page and "<b>Second Raise</b>" in page and readme.startswith("# Second Raise")
+      and "Only 3 in 10 of the model\u2019s top picks raised again." in page, "named Second Raise, headline unchanged")
+check(all(x in links for x in ("https://github.com/4zr19/startup-second-raise", "https://4zr19.github.io/vc-deal-engine/",
+                               "https://4zr19.github.io/vc-deal-nnue-engine/")), "three project links at the bottom")
+check(all(x in readme for x in ("29.4% (24.6% to 34.7%)", "0.578 (0.555 to 0.602)", "Claude Code"))
+      and not [x for x in re.findall(r"\]\(([^)#]+)\)", readme) if not x.startswith("http") and not (ROOT / x).exists()],
+      "README numbers match and its links to files work")
+check("in December 2026, using only each startup's first filing" in " ".join(readme.split())
+      and "isn't a prediction made in advance" in " ".join(readme.split()), "README says when and how the list was ranked")
+
+# Works if the folder is published on its own
 local = [x for x in links if not x.startswith(("https://", "#"))]
 check(local == ["fact_sheets.pdf"] and all((SITE / x).is_file() for x in local), f"links inside the folder: {local}")
 check((SITE / "fact_sheets.pdf").read_bytes() == (ROOT / "reports/fact_sheets/Top10_Fact_Sheets.pdf").read_bytes()

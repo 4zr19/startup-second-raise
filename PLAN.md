@@ -39,7 +39,7 @@ for my OK.
 | 2. Data | Done: 12,025 first-time filers, 29.5% raised again ([report](reports/PHASE2.md)) |
 | 3. Model | Done: both models rank a little better than the simple rule ([report](reports/PHASE3.md)) |
 | 4. Results | Done: yes, both models beat the simple rule, but only by a little ([report](reports/PHASE4.md)) |
-| 5. Fact sheets | Done: ten one-page sheets, opinion boxes blank for me ([report](reports/PHASE5.md)) |
+| 5. Fact sheets | Done: ten one-page sheets; the opinion boxes were later replaced by "My take" on the site ([report](reports/PHASE5.md)) |
 | 6. More data (added later) | Done: director counts helped a little on 2024 startups; promising, not proven ([report](reports/PHASE6.md)) |
 | 7. Outside data (added later) | Done: grants and Y Combinator cover too few startups to help ([report](reports/PHASE7.md)) |
 | 8. Extra checks (added later) | Done: 36 months, 95% ranges, raises under $2M, venture totals ([report](reports/PHASE8.md)) |

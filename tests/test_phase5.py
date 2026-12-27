@@ -28,7 +28,7 @@ WORDS = {"equity": "equity (shares)", "debt": "debt", "option": "option, warrant
 
 doc = Document(FOLDER / "Top10_Fact_Sheets.docx")
 pdf = pymupdf.open(FOLDER / "Top10_Fact_Sheets.pdf")
-tops, facts, boxes = doc.tables[0::3], doc.tables[1::3], doc.tables[2::3]
+tops, facts = doc.tables[0::2], doc.tables[1::2]
 bad = 0
 
 
@@ -39,12 +39,12 @@ def check(ok, what):
         print("FAIL", what)
 
 
-check(len(pdf) == len(facts) == len(boxes) == 10, "ten sheets on ten pages")
+check(len(pdf) == len(facts) == len(tops) == 10, "ten sheets on ten pages")
 for i, (name, state, home, formed, sale, sold, target, n, cik) in enumerate(ON_SEC_GOV):
     rows = {r.cells[1].text: r.cells[2].text for r in facts[i].rows}
     top = [c.paragraphs[1].text for c in tops[i].rows[0].cells]
     page = pdf[i].get_text()
-    check(page.startswith(name) and "My opinion" in page, f"{name}: whole sheet on page {i + 1}")
+    check(page.startswith(name) and "not the same as success" in " ".join(page.split()), f"{name}: whole sheet on page {i + 1}")
     check(f"Rank {i + 1} of 369" in page, f"{name}: rank")
     check(rows["Company"] == f"{home} corporation, formed in {formed}", f"{name}: company")
     check(rows["Based in"] == state, f"{name}: state")
@@ -60,7 +60,9 @@ for i, (name, state, home, formed, sale, sold, target, n, cik) in enumerate(ON_S
         part.startswith((w, "safe (" + w)) for part in rows["What it sold"].lower().split("; "))}
     check(kinds == set(SOLD[i].split("|")), f"{name}: what it sold {kinds}")
     check(all(r.cells[0].text for r in facts[i].rows), f"{name}: every fact has an item number")
-    check(boxes[i].cell(0, 0).text == "", f"{name}: opinion left blank")
+    check("opinion" not in page.lower(), f"{name}: no opinion box")
+    later = "Filed for another $13.4 million on August 11, 2026." in " ".join(page.split())
+    check(later == name.startswith("Quick Custom"), f"{name}: second filing shown only where it belongs")
     check(any(f"/data/{cik}/" in (x.get("uri") or "") for x in pdf[i].get_links()),
           f"{name}: link to its own filing")
 print("All checks passed" if not bad else f"{bad} checks failed")

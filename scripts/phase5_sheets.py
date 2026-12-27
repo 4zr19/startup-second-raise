@@ -2,8 +2,7 @@
 Usage: python scripts/phase5_sheets.py   (run phase8_more_checks.py small first)
 
 Every fact comes from the company's own Form D. No people, street addresses or
-phone numbers are read. The opinion box is left empty on purpose. Since Phase 8 the list
-covers only startups that first raised under $2 million.
+phone numbers are read. Since Phase 8 the list covers only startups that first raised under $2 million.
 """
 import io
 import re
@@ -11,7 +10,6 @@ import zipfile
 
 import pandas as pd
 from docx import Document
-from docx.enum.table import WD_ROW_HEIGHT_RULE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -24,6 +22,11 @@ GREY, TYPED = RGBColor(0x48, 0x53, 0x5B), "Courier New"
 STATES = {"DE": "Delaware", "OR": "Oregon", "WA": "Washington", "VA": "Virginia",
           "NY": "New York", "CO": "Colorado", "CA": "California"}
 REVENUE = {"Decline to Disclose": "Declined to disclose", "$1 - $1,000,000": "$1 to $1,000,000"}
+# What we know happened after the first filing, checked on sec.gov: (text, second filing)
+LATER = {"0002144112": (
+    "Filed for another $13.4 million on August 11, 2026. It's a separate filing, but it could be "
+    "part of the same deal.",
+    "https://www.sec.gov/Archives/edgar/data/2144112/000214411226000002/xslFormDX01/primary_doc.xml")}
 EXTRA_OFFER = ["ACCESSIONNUMBER", "ISSECURITYTOBEACQUIREDTYPE", "ISOTHERTYPE",
                "DESCRIPTIONOFOTHERTYPE", "SALESAMTCLARIFICATIONOFRESP"]
 EXTRA_NAMES = ["ACCESSIONNUMBER", "IS_PRIMARYISSUER_FLAG", "ISSUER_PREVIOUSNAME_1",
@@ -199,6 +202,10 @@ def sheet(doc, r, total, first):
     for name, value, no in fact_rows(r):
         fill(rest, widths, [[(no, small)], [(name, label)], [(value, {"typed": True, "size": 11})]])
 
+    if r.CIK in LATER:
+        p = para(doc, before=9, after=0)
+        run(p, LATER[r.CIK][0] + " ", bold=True)
+        link(p, "Second filing on sec.gov", LATER[r.CIK][1])
     up, down = reasons(r)
     p = para(doc, before=9, after=3)
     run(p, "Why it ranked here. ", bold=True)
@@ -214,17 +221,6 @@ def sheet(doc, r, total, first):
     run(p, "What we don't know. ", bold=True)
     run(p, "The form doesn't describe the product, growth or customers. Some startups never file, so this "
            "may not be the first raise. Raising again is not the same as success.")
-
-    p = para(doc, before=6, after=3, style="Heading 2")
-    run(p, "My opinion", bold=True, size=13)
-    box = doc.add_table(rows=1, cols=1, style="Table Grid")
-    box.autofit = False
-    box.rows[0].height, box.rows[0].height_rule = Inches(2), WD_ROW_HEIGHT_RULE.AT_LEAST
-    box.rows[0].cells[0].width = Inches(7)
-    # Word needs a paragraph after a table; keep it tiny so the page doesn't spill.
-    end = para(doc, after=0)
-    end.paragraph_format.line_spacing = Pt(1)
-    run(end, "", size=1)
 
 
 def main():

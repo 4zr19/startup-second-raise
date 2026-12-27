@@ -7,8 +7,8 @@ September 2026, the newest SEC data we have.**
 original ten all raised $2 million or more, where the model had no clear lead over the simple
 rule. They're in the project's history (commit `243b5a3`).
 
-- [Word file](fact_sheets/Top10_Fact_Sheets.docx): type your opinions here
-- [PDF copy](fact_sheets/Top10_Fact_Sheets.pdf): for reading or printing
+- [PDF](fact_sheets/Top10_Fact_Sheets.pdf): for reading or printing
+- [Word file](fact_sheets/Top10_Fact_Sheets.docx): the same sheets, for editing
 
 Rankings come from [phase8_small.txt](phase8_small.txt).
 
@@ -46,8 +46,7 @@ This is a reading list, not a list of winners, and not investment advice.
 - All ten filings were opened on sec.gov on December 26, 2026. The company, state,
   year formed, first sale date, amounts, investors, minimum investment, type of
   security and earlier names on the sheets match.
-- Each sheet fits on one page, every row gives its item number on the form, and all
-  ten opinion boxes are empty.
+- Each sheet fits on one page, and every row gives its item number on the form.
 - The sheets name no people and show no street addresses or phone numbers. The SEC
   pages they link to do list both, because Form D requires them.
 
