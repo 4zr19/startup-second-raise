@@ -24,6 +24,7 @@ from 2024, the basic model's lead over the simple rule could have been luck.
 6. [More data](reports/PHASE6.md): counting directors helped a little on 2024 startups, but not on 2022-2023
 7. [Outside data](reports/PHASE7.md): research grants and Y Combinator cover too few startups to help
 8. [Extra checks](reports/PHASE8.md), added later: later startups raised less, not just later
+9. [Quick second filings](reports/PHASE9.md), added later: ignoring those within 90 days doesn't change the finding
 
 The original plan is in [PLAN.md](PLAN.md).
 

@@ -1,0 +1,44 @@
+=== How soon was the next raise filed, among startups that raised again? ===
+first filed          raised again   30 days or less     60 or less     90 or less   of the 90-day group, also filed after day 90
+2016-2023, all              3,551         70 (2.0%)     151 (4.3%)     252 (7.1%)   107 of 252
+2016-2019 (learning)        1,866         38 (2.0%)      84 (4.5%)     137 (7.3%)   63 of 137
+2022-2023 (test)              666         15 (2.3%)      29 (4.4%)      48 (7.2%)   14 of 48
+2024, Jan-Sep                 211          5 (2.4%)      14 (6.6%)     21 (10.0%)   10 of 21
+
+=== First filed in 2022-2023 (95% ranges in brackets) ===
+                                Original                          Method 1 (less fair)              Method 2 (main check)             
+startups                        3,061                             3,013                             3,061                             
+raised again                    666                               618                               632                               
+overall rate                    21.8% (20.3% to 23.3%)            20.5% (19.1% to 22.0%)            20.6% (19.3% to 22.1%)            
+Simple rule, top 10%            22.2% (17.9% to 27.2%), 68 of 306 21.3% (17.0% to 26.2%), 64 of 301 21.6% (17.3% to 26.5%), 66 of 306 
+Basic model, top 10%            29.4% (24.6% to 34.7%), 90 of 306 28.2% (23.5% to 33.6%), 85 of 301 28.8% (24.0% to 34.1%), 88 of 306 
+Stronger model, top 10%         29.4% (24.6% to 34.7%), 90 of 306 29.2% (24.4% to 34.6%), 88 of 301 29.1% (24.3% to 34.4%), 89 of 306 
+Simple rule, ranking score      0.531 (0.507 to 0.555)            0.538 (0.514 to 0.561)            0.537 (0.514 to 0.561)            
+Basic model, ranking score      0.578 (0.555 to 0.602)            0.589 (0.566 to 0.613)            0.589 (0.566 to 0.614)            
+Stronger model, ranking score   0.583 (0.557 to 0.607)            0.597 (0.574 to 0.622)            0.597 (0.571 to 0.621)            
+Basic lead, ranking             +0.047 (+0.026 to +0.068)         +0.051 (+0.029 to +0.073)         +0.052 (+0.031 to +0.072)         
+Stronger lead, ranking          +0.052 (+0.030 to +0.074)         +0.059 (+0.038 to +0.082)         +0.059 (+0.037 to +0.081)         
+Basic lead, top 10%             +0.072 (+0.022 to +0.111)         +0.070 (+0.023 to +0.112)         +0.073 (+0.023 to +0.111)         
+Top 10 per quarter              27.5% (18.9% to 38.1%), 22 of 80  26.2% (17.9% to 36.8%), 21 of 80  27.5% (18.9% to 38.1%), 22 of 80  
+Same, under $2M                 46.2% (35.7% to 57.1%), 37 of 80  43.8% (33.4% to 54.7%), 35 of 80  43.8% (33.4% to 54.7%), 35 of 80  
+
+=== First filed in 2024, January to September (95% ranges in brackets) ===
+                                Original                          Method 1 (less fair)              Method 2 (main check)             
+startups                        913                               892                               913                               
+raised again                    211                               190                               200                               
+overall rate                    23.1% (20.5% to 26.0%)            21.3% (18.7% to 24.1%)            21.9% (19.3% to 24.7%)            
+Simple rule, top 10%            22.0% (14.7% to 31.5%), 20 of 91  21.3% (14.1% to 31.0%), 19 of 89  22.0% (14.7% to 31.5%), 20 of 91  
+Basic model, top 10%            28.6% (20.3% to 38.6%), 26 of 91  28.1% (19.8% to 38.2%), 25 of 89  28.6% (20.3% to 38.6%), 26 of 91  
+Stronger model, top 10%         26.4% (18.4% to 36.3%), 24 of 91  24.7% (16.9% to 34.6%), 22 of 89  26.4% (18.4% to 36.3%), 24 of 91  
+Simple rule, ranking score      0.535 (0.495 to 0.578)            0.547 (0.505 to 0.590)            0.542 (0.499 to 0.584)            
+Basic model, ranking score      0.546 (0.502 to 0.589)            0.558 (0.510 to 0.602)            0.554 (0.510 to 0.598)            
+Stronger model, ranking score   0.552 (0.507 to 0.597)            0.565 (0.517 to 0.609)            0.559 (0.513 to 0.604)            
+Basic lead, ranking             +0.011 (-0.031 to +0.051)         +0.010 (-0.033 to +0.050)         +0.012 (-0.029 to +0.054)         
+Stronger lead, ranking          +0.017 (-0.028 to +0.059)         +0.017 (-0.030 to +0.060)         +0.017 (-0.029 to +0.061)         
+Basic lead, top 10%             +0.061 (-0.024 to +0.143)         +0.067 (-0.018 to +0.143)         +0.065 (-0.018 to +0.146)         
+Top 10 per quarter              26.7% (14.2% to 44.4%), 8 of 30   26.7% (14.2% to 44.4%), 8 of 30   26.7% (14.2% to 44.4%), 8 of 30   
+Same, under $2M                 16.7% (7.3% to 33.6%), 5 of 30    13.3% (5.3% to 29.7%), 4 of 30    16.7% (7.3% to 33.6%), 5 of 30    
+
+Test 1, lead still clear of zero: PASS (low end +0.031)
+Test 2, still about 3 in 10: PASS (28.7%)
+MAIN FINDING: unchanged
