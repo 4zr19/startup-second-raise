@@ -8,7 +8,8 @@ import pandas as pd
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 # Company facts only. Street, phone, and the tables of people's names
-# (RELATEDPERSONS, SIGNATURES, RECIPIENTS) are deliberately never loaded.
+# (RELATEDPERSONS, SIGNATURES, RECIPIENTS) are deliberately not loaded here.
+# phase6_data.py reads only role boxes from RELATEDPERSONS, never names.
 KEEP = {
     "FORMDSUBMISSION": ["ACCESSIONNUMBER", "FILE_NUM", "FILING_DATE", "SIC_CODE",
                         "SUBMISSIONTYPE", "TESTORLIVE"],

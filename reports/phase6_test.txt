@@ -1,0 +1,38 @@
+Learn from 8,964 startups (2016-2021, all answers known before 2024).
+Locked before the test: {'basic': '+ people', 'strong': '+ all new facts'}
+
+=== FRESH TEST, 2024-01-02 to 2024-09-30: 913 startups, 23.1% raised again ===
+                                ranking_score  top_10%_hit_rate  average_prediction  error
+Simple rule                             0.545             0.270               0.321  0.185
+Phase 3 basic model, unchanged          0.546             0.285               0.330  0.189
+Basic, old facts                        0.544             0.285               0.329  0.188
+Basic, new facts                        0.570             0.318               0.325  0.185
+Stronger, old facts                     0.551             0.318               0.327  0.187
+Stronger, new facts                     0.567             0.299               0.302  0.183
+  ranking score    Basic, new facts minus Basic, old facts: +0.026 (+0.005 to +0.049)  better
+  ranking score    Stronger, new facts minus Stronger, old facts: +0.015 (-0.004 to +0.036)  could be luck
+  ranking score    Basic, new facts minus Simple rule: +0.025 (-0.021 to +0.071)  could be luck
+  top-10% hit rate Basic, new facts minus Basic, old facts: +0.033 (-0.073 to +0.135)  could be luck
+  top-10% hit rate Stronger, new facts minus Stronger, old facts: -0.019 (-0.112 to +0.066)  could be luck
+  top-10% hit rate Basic, new facts minus Simple rule: +0.047 (-0.071 to +0.159)  could be luck
+
+=== Which new facts helped? Basic model on 2024 (looked at after the main test) ===
+  old facts only    0.544  (+0.000)
+  + people          0.570  (+0.026)
+  + form boxes      0.548  (+0.004)
+  + market          0.542  (-0.002)
+  + all new facts   0.568  (+0.024)
+
+=== SECOND OPINION, 2022-2023 (seen before, learning from 2016-2019): 3,061 startups, 21.8% raised again ===
+                     ranking_score  top_10%_hit_rate  average_prediction  error
+Simple rule                  0.531             0.222               0.323  0.182
+Basic, old facts             0.578             0.294               0.337  0.184
+Basic, new facts             0.578             0.278               0.328  0.180
+Stronger, old facts          0.583             0.294               0.330  0.182
+Stronger, new facts          0.591             0.287               0.324  0.181
+  ranking score    Basic, new facts minus Basic, old facts: +0.000 (-0.012 to +0.011)  could be luck
+  ranking score    Stronger, new facts minus Stronger, old facts: +0.008 (-0.003 to +0.019)  could be luck
+  ranking score    Basic, new facts minus Simple rule: +0.048 (+0.026 to +0.068)  better
+  top-10% hit rate Basic, new facts minus Basic, old facts: -0.016 (-0.065 to +0.039)  could be luck
+  top-10% hit rate Stronger, new facts minus Stronger, old facts: -0.007 (-0.052 to +0.036)  could be luck
+  top-10% hit rate Basic, new facts minus Simple rule: +0.055 (+0.010 to +0.100)  better

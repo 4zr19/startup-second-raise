@@ -4,6 +4,9 @@
 The stronger model is not clearly better than the basic one. A first Form D
 holds a weak clue about raising again, not a reliable forecast.**
 
+**Later update:** on a smaller, fresh group of 2024 startups, the basic model's lead over the
+simple rule could have been luck. See [Phase 6](PHASE6.md).
+
 Numbers come from [phase4_verdict.txt](phase4_verdict.txt),
 [phase4_strict.txt](phase4_strict.txt), [phase4_facts.txt](phase4_facts.txt) and
 [phase3_test.txt](phase3_test.txt). The models are exactly those locked in Phase 3.

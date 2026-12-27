@@ -4,7 +4,8 @@ This project tests which details in a tech startup's first SEC Form D filing pre
 that it raises money again within 24 months.
 
 **Answer: a first Form D gives a real but weak clue.** Two models beat a simple rule on
-startups they had never seen, but only by a little.
+startups they had never seen, but only by a little. On a smaller, fresh group of 913 startups
+from 2024, the basic model's lead over the simple rule could have been luck.
 
 | Method, tested on 3,061 startups from 2022-2023 | Ranking score (0.5 = coin flip) | Raised again, among its top 10% |
 |---|---:|---:|
@@ -20,6 +21,7 @@ startups they had never seen, but only by a little.
 3. [Models](reports/PHASE3.md)
 4. [Results](reports/PHASE4.md)
 5. [Fact sheets](reports/PHASE5.md) for ten recent filers
+6. [More data](reports/PHASE6.md): counting directors helped a little on 2024 startups, but not on 2022-2023
 
 The original plan is in [PLAN.md](PLAN.md).
 
@@ -28,8 +30,8 @@ The original plan is in [PLAN.md](PLAN.md).
 - Raising again is not the same as success.
 - Some startups never file Form D, so they and their later raises are missing.
 - The rankings are weak evidence and are not investment advice.
-- The project scores companies, not people. Its scripts don't load the SEC tables of
-  people's names, or street addresses and phone numbers.
+- The project scores companies, not people. Its scripts count how many directors a form lists,
+  but never load people's names, street addresses or phone numbers.
 
 ## Run it yourself
 
@@ -54,5 +56,8 @@ Then run these in order, each with `.\.venv\Scripts\python.exe`:
 | Stress-test the result | `scripts/phase4_results.py verdict`, `strict` and `facts` |
 | Rank recent filers | `scripts/phase5_score.py` |
 | Make the fact sheets | `scripts/phase5_sheets.py`, then `scripts/make_pdf.ps1` (needs Microsoft Word) |
+
+To repeat the extra-data test, run `scripts/phase6_data.py`, then `scripts/phase6_model.py choose`,
+`scripts/phase6_model.py test` and `scripts/phase6_followup.py`.
 
 The checks are in `tests/`.

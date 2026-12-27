@@ -18,7 +18,8 @@ has to send the SEC a short notice called Form D. The ten files hold 122,725 of 
 - **What it doesn't:** what the product is, how fast the company is growing, or
   who the customers are. 84% of the tech startups declined to give their revenue.
 - **What we ignore:** the tables of people's names, street addresses and phone
-  numbers are in the SEC files, but our scripts never load them.
+  numbers are in the SEC files, but our scripts never load them. (Phase 6 later reads
+  the role boxes in the people table, to count directors. It never reads names.)
 
 ## From all filings to tech startups
 

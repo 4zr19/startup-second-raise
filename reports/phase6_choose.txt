@@ -1,0 +1,19 @@
+Using 2016-2021 only: 8,964 startups. Each option is scored on 2019, 2020 and
+2021, learning only from startups whose answers were known when that year began.
+
+BASIC MODEL: ranking score on past years, best setting for each set of facts
+  old facts only    0.6027  (+0.0000)  setting 100
+  + people          0.6065  (+0.0038)  setting 1000
+  + form boxes      0.6039  (+0.0012)  setting 100
+  + market          0.5990  (-0.0038)  setting 300
+  + all new facts   0.6050  (+0.0023)  setting 1000
+  -> locked in for the test: '+ people'
+
+STRONG MODEL: ranking score on past years, best setting for each set of facts
+  old facts only    0.6001  (+0.0000)  setting (6, 60, 100)
+  + people          0.6040  (+0.0039)  setting (6, 60, 100)
+  + form boxes      0.6010  (+0.0009)  setting (6, 60, 100)
+  + market          0.5967  (-0.0034)  setting (6, 60, 100)
+  + all new facts   0.6051  (+0.0050)  setting (6, 150, 100)
+  -> locked in for the test: '+ all new facts'
+
