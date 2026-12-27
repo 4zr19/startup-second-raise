@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Raise: which startups raise money again?</title>
+<style>
+/* Libre Franklin and Courier Prime are used under the SIL Open Font License 1.1. */
+@font-face { font-family: "Libre Franklin"; font-weight: 400; src: url(data:font/woff2;base64,__LF400__) format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 600; src: url(data:font/woff2;base64,__LF600__) format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 800; src: url(data:font/woff2;base64,__LF800__) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; src: url(data:font/woff2;base64,__CP400__) format("woff2"); }
+
+/* Three inks. Print: the form. Typed: what a company wrote. Red stamp: what happened later. */
+:root {
+  color-scheme: light;
+  --desk: #dce2e7; --sheet: #f4f6f8; --ink: #15191c; --gray: #48535b; --line: #8593a0; --stamp: #b3191f;
+  --print: "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
+  --typed: "Courier Prime", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 1.0625rem/1.5 var(--print); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.gray { color: var(--gray); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.button { font: 600 1.0625rem/1.2 var(--print); min-height: 48px; padding: 10px 20px; cursor: pointer;
+  background: var(--ink); color: var(--sheet); border: 2px solid var(--ink); border-radius: 0; }
+.button:hover { background: var(--sheet); color: var(--ink); }
+.button[hidden] { display: none; }
+
+/* A sheet of paper, with more sheets under it. */
+.sheet { background: var(--sheet); border: 1px solid var(--line);
+  box-shadow: 4px 4px 0 -1px var(--sheet), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--sheet), 8px 8px 0 0 var(--line); }
+
+.stamp { color: var(--stamp); border: 3px solid; outline: 1.5px solid; outline-offset: 2px; padding: .3em .45em .22em;
+  font: 800 1.7rem/.95 var(--print); text-align: center; text-transform: uppercase; letter-spacing: .02em;
+  transform: rotate(-9deg); mix-blend-mode: multiply; filter: url(#ink); }
+
+/* Opening */
+.top { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0 0; font-size: .9375rem; }
+.opening { padding: 30px 0 0; }
+.opening h1 { font-size: clamp(2.9rem, 8.6vw, 6.9rem); line-height: .95; letter-spacing: -.035em; max-width: 11.2em; }
+.tell { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; margin-top: 30px; max-width: 1000px; }
+.ten { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; }
+.mini { position: relative; aspect-ratio: 17 / 21; background: var(--sheet); border: 1px solid var(--line); margin-right: -7%;
+  background-image: repeating-linear-gradient(transparent 0 11%, var(--line) 11% calc(11% + 1px), transparent calc(11% + 1px) 14%);
+  background-size: 74% 78%; background-position: 50% 60%; background-repeat: no-repeat; }
+.mini:last-child { margin-right: 0; }
+.mini:nth-child(3n) { transform: rotate(1.4deg) translateY(3px); }
+.mini:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.mini:nth-child(4n) { transform: translateY(-5px) rotate(.6deg); }
+.mini .stamp { position: absolute; left: 50%; top: 52%; translate: -50% -50%; font-size: clamp(.5rem, 1.35vw, .98rem);
+  border-width: 2px; outline-width: 1px; }
+
+/* Game */
+.game { padding: 58px 0 62px; display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 0 56px;
+  grid-template-areas: "intro sheets" "panel sheets"; grid-template-rows: auto 1fr; }
+.intro { grid-area: intro; }
+.intro h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1; letter-spacing: -.025em; }
+.intro p { margin-top: 14px; }
+.panel { grid-area: panel; margin-top: 26px; }
+.say { min-height: 5.9em; }
+.say:has(+ [hidden]) { min-height: 0; }
+.say b { display: block; font-weight: 800; font-size: 1.25rem; line-height: 1.25; margin-bottom: 4px; }
+.panel .button { width: 100%; margin-top: 12px; }
+.panel .button[disabled] { visibility: hidden; }
+
+.tally { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: .9375rem; table-layout: fixed; }
+.tally th, .tally td { border: 1px solid var(--line); height: 30px; padding: 0; text-align: center; font-weight: 400; }
+.tally th:first-child { width: 54px; text-align: left; border-left: 0; }
+.tally tr > :last-child { width: 34px; font-weight: 800; border-right: 0; }
+.tally thead th { border-top: 0; color: var(--gray); font-size: .8125rem; height: 24px; }
+.tally .right { background: var(--ink); color: var(--sheet); font-weight: 800; }
+
+.table { grid-area: sheets; display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; align-content: start;
+  grid-template-rows: 34px repeat(11, auto); padding-right: 8px; }
+.filing { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; position: relative; }
+.tabs { display: flex; gap: 4px; align-items: flex-end; padding-left: 12px; }
+.tab { font-size: .875rem; font-weight: 600; line-height: 1; padding: 8px 10px 6px; border: 1px solid var(--ink); border-bottom: 0;
+  background: var(--sheet); }
+.tab.you { background: var(--ink); color: var(--sheet); }
+.filing .sheet { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; position: relative; }
+.head { padding: 14px 16px 12px; border-bottom: 2px solid var(--ink); }
+.head h3 { font-size: 1.5rem; line-height: 1.1; }
+.head h3:focus { outline: none; }
+.head .typed { display: block; }
+.typed { font-family: var(--typed); font-size: 1.125rem; line-height: 1.25; overflow-wrap: anywhere; }
+.rows { display: grid; grid-row: span 9; grid-template-rows: subgrid; }
+.row { display: grid; grid-template-columns: 34px 1fr; border-bottom: 1px solid var(--line); }
+.row .no { border-right: 1px solid var(--line); text-align: center; padding-top: 7px; font-size: .875rem; font-weight: 600; }
+.row > div { padding: 6px 12px 5px; }
+.row dt { font-size: .875rem; line-height: 1.25; color: var(--gray); }
+.hidden-name { display: inline-block; width: min(100%, 190px); height: 1em; background: var(--ink); vertical-align: -.12em; }
+.pick { padding: 12px; }
+.pick .button { width: 100%; }
+.verdict { min-height: 48px; display: grid; place-content: center; text-align: center; font-weight: 600; line-height: 1.2; }
+.filing .stamp { position: absolute; right: 18px; bottom: 13px; font-size: 2.1rem; pointer-events: none; }
+.land { animation: land .17s cubic-bezier(.3, 0, .7, 1); }
+@keyframes land { from { transform: rotate(-4deg) scale(1.7); opacity: 0; } }
+
+.score { grid-column: 1 / -1; grid-row: 2 / -1; padding: 40px 44px 44px; align-self: start; }
+.score h3 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -.03em; }
+.score h3:focus { outline: none; }
+.score p { margin-top: 18px; max-width: 54ch; font-size: 1.125rem; }
+.score .button { margin-top: 28px; }
+
+/* Results: 306 filings on the desk */
+section h2 { font-size: clamp(1.9rem, 3.9vw, 3rem); line-height: 1.02; letter-spacing: -.025em; }
+.results { padding-bottom: 46px; }
+.top-line { display: grid; grid-template-columns: 318px 1fr; gap: 12px 56px; align-items: end; margin-top: 16px; }
+.ask { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1.25fr; }
+.ask legend { padding: 0; color: var(--gray); }
+.ask label { display: flex; align-items: center; gap: 9px; min-height: 40px; cursor: pointer; font-weight: 600; }
+.ask input { appearance: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--ink); background: var(--sheet); display: grid; place-content: center; cursor: pointer; }
+.ask input:checked::before { content: "X"; font: 400 1.5rem/1 var(--typed); translate: 0 .06em; }
+.count { font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.05; letter-spacing: -.02em; }
+.pile { display: grid; grid-template-rows: repeat(9, 27px); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 16px 16px 30px 4px; }
+.leaf { position: relative; background: var(--sheet); border: 1px solid var(--line); width: 128%; height: 45px; rotate: var(--tilt); translate: var(--slip); container-type: inline-size;
+  background-image: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 6px); background-size: 66% 60%; background-position: 50% 60%; background-repeat: no-repeat; }
+.leaf.on::after { content: "Raised\A again"; white-space: pre; position: absolute; left: 44%; top: 36%; translate: -50% -50%; rotate: -9deg;
+  font: 800 18cqw/.95 var(--print); text-transform: uppercase; text-align: center; color: var(--stamp); background: var(--sheet); border: 1.5px solid; padding: .14em .2em .06em; }
+.pile.live .leaf.on::after { animation: thump .15s cubic-bezier(.3, 0, .7, 1) var(--wait) backwards; }
+@keyframes thump { from { scale: 1.9; opacity: 0; } }
+.note { font-size: .9375rem; color: var(--gray); max-width: 90ch; }
+
+/* Details: a ledger, ruled but not boxed */
+.details { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 20px 56px; padding-bottom: 48px; }
+.details p { margin-top: 12px; }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { text-align: left; font-weight: 400; padding: 6px 10px 4px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.ledger thead th { color: var(--gray); font-size: .875rem; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.ledger .num { font-weight: 800; font-size: 1.25rem; white-space: nowrap; padding-right: 26px; font-variant-numeric: tabular-nums; }
+.ledger td:first-child { font-weight: 600; font-size: .875rem; width: 44px; }
+
+/* Years: one wide sheet across the whole page */
+.years { background: var(--sheet); border-block: 1px solid var(--line); padding: 44px 0 26px; }
+.years .lead { margin-top: 12px; max-width: 78ch; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 12px; font-size: .9375rem; }
+.key span { display: flex; align-items: center; gap: 8px; }
+.key i { width: 13px; height: 13px; border-radius: 50%; background: var(--stamp); }
+.key i.later { background: var(--sheet); border: 3px solid var(--ink); }
+.key i.range { width: 2px; height: 18px; border-radius: 0; background: var(--gray); }
+.chart { position: relative; margin-top: 6px; }
+.chart svg { display: block; width: 100%; overflow: visible; font: 400 15px var(--print); fill: var(--ink); }
+.chart text { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.chart .faint { fill: var(--gray); } .chart .bold { font-weight: 800; }
+.chart-note { display: none; }
+.years h3 { font-size: 1.0625rem; margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ink); }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--sheet); font-size: .875rem; line-height: 1.4; padding: 8px 11px; width: 214px; }
+#tip[hidden] { display: none; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 9px; text-decoration: underline; text-underline-offset: 3px; }
+summary::before { content: "+"; font: 400 1.4rem/1 var(--typed); } details[open] > summary::before { content: "\2013"; }
+.years details { margin-top: 2px; }
+.scroll { overflow-x: auto; }
+.scroll table { border-collapse: collapse; font-size: .9375rem; min-width: 560px; width: 100%; }
+.scroll th, .scroll td { border-bottom: 1px solid var(--line); padding: 5px 12px 5px 0; text-align: left; }
+
+/* Limits: plain statements */
+.limits { padding: 42px 0 30px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 44px; margin: 20px 0 8px; }
+.three h3 { font-size: 1.3125rem; line-height: 1.15; margin-bottom: 7px; }
+.more { columns: 2; column-gap: 44px; padding-top: 6px; } .more p { break-inside: avoid; margin-bottom: 14px; }
+
+/* Fact sheets */
+.sheets { padding-bottom: 40px; }
+.sheets > p { margin-top: 14px; max-width: 76ch; }
+a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.desk { display: grid; grid-template-columns: 290px minmax(0, 1fr); margin-top: 20px; padding-right: 8px; }
+.names { list-style: none; margin: 0; padding: 14px 0 0; display: grid; align-content: start; gap: 4px; }
+.names button { width: 100%; min-height: 44px; font: 600 .9375rem/1.2 var(--print); text-align: left; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-right: 0;
+  padding: 7px 12px; cursor: pointer; display: grid; grid-template-columns: 22px 1fr; }
+.names button:hover { background: var(--sheet); }
+.names button[aria-pressed="true"] { background: var(--sheet); border-color: var(--ink); border-left-width: 6px; padding-left: 7px; }
+.names span:first-child { color: var(--gray); font-weight: 400; }
+.form-head { display: flex; justify-content: space-between; align-items: end; gap: 6px 20px; flex-wrap: wrap; padding: 18px 18px 13px; border-bottom: 2px solid var(--ink); }
+.form-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.08; }
+.big { display: grid; grid-template-columns: repeat(3, auto); margin: 0; border-bottom: 2px solid var(--ink); }
+.big div { padding: 10px 18px 7px; } .big div + div { border-left: 1px solid var(--line); }
+.big dt, .rest dt { font-size: .875rem; color: var(--gray); } .big b, .rest b { color: var(--ink); font-weight: 600; margin-right: 7px; }
+.big .typed { font-size: clamp(1.05rem, 2.5vw, 1.75rem); }
+.rest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.rest div { padding: 5px 12px 4px 18px; background: var(--sheet); }
+.rest .last-0, .rest .long { grid-column: 1 / -1; } .rest .last-2 { grid-column: span 2; }
+.rest .typed { font-size: 1.0625rem; }
+.sheet summary { padding: 0 18px; border-bottom: 1px solid var(--line); }
+.why { padding: 12px 18px 14px; font-size: 1rem; } .why p + p { margin-top: 8px; }
+/* My take: the one place someone is speaking */
+.take { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 14px 56px; padding-bottom: 54px; }
+.take p { font-size: 1.25rem; line-height: 1.5; max-width: 62ch; } .take p + p { margin-top: 16px; }
+footer p + p { margin-top: 8px; }
+footer { border-top: 2px solid var(--ink); padding: 16px 0 36px; font-size: .9375rem; }
+
+@media (max-width: 900px) {
+  .top-line, .details, .take, .three, .more { grid-template-columns: 1fr; columns: 1; }
+  .results, .details { padding-bottom: 46px; } .limits { padding: 42px 0 34px; } .years { padding: 38px 0 22px; }
+  .three { gap: 18px; margin-top: 20px; }
+  .chart-note { display: block; margin-top: 8px; }
+  .desk { grid-template-columns: 1fr; padding-right: 6px; margin-top: 20px; }
+  .names { grid-template-columns: 1fr 1fr; padding: 0 0 14px; gap: 6px; }
+  .names button { border-right: 1px solid var(--line); font-size: .875rem; }
+  .wrap { padding: 0 14px; }
+  .top { font-size: .875rem; }
+  .opening { padding-top: 26px; }
+  .opening h1 { font-size: clamp(2.7rem, 13.4vw, 5.6rem); }
+  .tell { grid-template-columns: 1fr; margin-top: 22px; }
+  .ten { margin-top: 24px; }
+  .game { display: block; padding: 46px 0 50px; }
+  .table { column-gap: 14px; padding-right: 6px; margin-top: 14px; }
+  .panel { margin-top: 24px; }
+  .say { min-height: 4.6em; }
+  .say:has(+ [hidden]) { min-height: 0; }
+}
+@media (max-width: 640px) {  /* the numbers become one small block per year */
+  .scroll table { min-width: 0; } .scroll table, .scroll tbody { display: block; } .scroll thead { display: none; }
+  .scroll tr { display: grid; grid-template-columns: 1fr; padding: 9px 0 8px; border-bottom: 1px solid var(--line); }
+  .scroll td { border: 0; padding: 1px 0; display: grid; grid-template-columns: 148px 1fr; gap: 10px; }
+  .scroll td::before { content: attr(data-label); color: var(--gray); }
+  .scroll td:first-child { font-weight: 800; }
+  .take p { font-size: 1.125rem; }
+}
+@media (max-width: 560px) {
+  .ten { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 10px; }
+  .mini .stamp { font-size: .62rem; }
+  .sheet { box-shadow: 3px 3px 0 -1px var(--sheet), 3px 3px 0 0 var(--line); }
+  .head { padding: 10px 10px 9px; }
+  .head h3 { font-size: 1.25rem; }
+  .row { grid-template-columns: 26px 1fr; }
+  .row > div { padding: 5px 4px 4px 7px; }
+  .row dt, .row .no { font-size: .8125rem; }
+  .typed { font-size: .9375rem; }
+  .pick { padding: 8px; }
+  .pick .button { padding: 8px 4px; }
+  .tab { font-size: .8125rem; padding: 7px 7px 5px; }
+  .tabs { padding-left: 6px; }
+  .verdict { font-size: .9375rem; }
+  .filing .stamp { font-size: 1.2rem; right: 14px; bottom: 11px; }
+  .score { padding: 26px 20px 28px; }
+  .pile { grid-template-rows: repeat(17, 18px); margin: 12px 8px 22px 3px; }
+  .leaf { height: 28px; background-size: 66% 60%; background-image: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 5px); }
+  .leaf.on::after { border-width: 1px; }
+  .ledger, .ledger tbody { display: block; } .ledger thead { display: none; }
+  .ledger tr { display: grid; grid-template-columns: 26px 62px 1fr; border-bottom: 1px solid var(--line); padding: 7px 0 5px; }
+  .ledger td { border: 0; padding: 1px 0; } .ledger td:nth-child(1) { grid-row: span 2; } .ledger td:nth-child(4) { grid-column: 2; }
+  .ledger .num { font-size: 1.0625rem; } .ledger td:nth-child(4), .ledger td:nth-child(5) { color: var(--gray); }
+  .sheet summary { padding: 0 11px; }
+  .form-head { padding: 13px 11px 10px; } .big div { padding: 7px 8px 5px 11px; } .big b { display: none; }
+  .big div:first-child .typed { white-space: nowrap; }
+  .big { grid-template-columns: auto auto 1fr; } .big .typed { font-size: 1rem; }
+  .rest { grid-template-columns: 1fr 1fr; } .rest div { padding: 5px 8px 4px 11px; } .rest .typed { font-size: .9375rem; } .why { padding: 10px 11px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { .hidden-name { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5" result="gaps"/>
+    <feComposite in="SourceGraphic" in2="gaps" operator="in"/>
+  </filter>
+</svg>
+
+<div class="wrap">
+<div class="top"><b>Second Raise</b><span class="gray">Not an SEC website</span></div>
+<main>
+<header class="opening">
+  <h1>Only 3 in 10 of the model’s top picks raised again.</h1>
+  <div class="tell">
+    <p>When a US startup raises money privately, it usually files a short form with the SEC, called Form D.
+       A model read thousands of first filings and learned to guess who would raise again within 24 months.</p>
+    <p id="exact"></p>
+  </div>
+  <div class="ten" id="ten" role="img"></div>
+</header>
+
+<section class="game" aria-labelledby="gameTitle">
+  <div class="intro">
+    <h2 id="gameTitle">Can you beat the model?</h2>
+    <p>These are two real first filings, with the names hidden. One startup raised again within 24 months.
+       The other didn’t, as far as SEC filings show. Which one raised again?</p>
+  </div>
+  <div class="table" id="table"><noscript><p>The game needs JavaScript.</p></noscript></div>
+  <div class="panel">
+    <div class="say" id="say" aria-live="polite"></div>
+    <button type="button" class="button" id="next" disabled>Next pair</button>
+    <table class="tally"><caption class="sr">Score so far</caption><thead id="tallyHead"></thead><tbody id="tally"></tbody></table>
+  </div>
+</section>
+
+<section class="results" aria-labelledby="resultsTitle">
+  <h2 id="resultsTitle">The model beats guessing, but not by much</h2>
+  <div class="top-line">
+    <fieldset class="ask" id="ask"><legend>Pick 306 startups by</legend></fieldset>
+    <div aria-live="polite"><p class="count" id="count"></p><p id="compare"></p></div>
+  </div>
+  <div class="pile" id="pile" aria-hidden="true"></div>
+  <p class="note">Each sheet is one of the 306 test startups a method ranked highest. Stamps are grouped, not in rank order.
+    The simple rule looks only at the number of investors. Counts for guessing and the simple rule are averages. Everywhere else on this page, “the model” means the basic one.</p>
+</section>
+
+<section class="details" aria-labelledby="detailsTitle">
+  <div>
+    <h2 id="detailsTitle">Five details that stood out</h2>
+    <p>These had the widest gaps among 2022 and 2023 startups. They’re patterns, not causes: registering in Delaware
+      won’t make a company raise again.</p>
+  </div>
+  <table class="ledger"><caption class="sr">Share that raised again within 24 months, first filed in 2022 and 2023</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col" colspan="2">Raised again more often</th><th scope="col" colspan="2">Less often</th></tr></thead>
+    <tbody id="ledger"></tbody></table>
+</section>
+</main>
+</div>
+
+<section class="years" aria-labelledby="yearsTitle"><div class="wrap">
+  <h2 id="yearsTitle">Later startups raised less, not just later</h2>
+  <p class="lead">Did startups from 2022 and 2023 just need more time? With 36 months instead of 24, the gap didn’t close.</p>
+  <div class="key"><span><i></i>Raised again within 24 months</span><span><i class="later"></i>Within 36 months (added later)</span>
+    <span><i class="range"></i>95% range</span></div>
+  <div class="chart" id="chart"><div id="tip" hidden></div></div>
+  <p class="chart-note" id="chartNote"></p>
+  <h3>For context: US venture funding, in billions of dollars</h3>
+  <div class="chart" id="funding"></div>
+  <p class="note">2023 startups are from January to September only. Funding totals cover full years and don’t show why fewer
+    startups raised again. Source: <a href="https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf">NVCA 2025 Yearbook</a>, page 12, PitchBook data.</p>
+  <details><summary>Show the numbers</summary><div class="scroll" id="yearTable"></div></details>
+</div></section>
+
+<div class="wrap">
+<section class="limits" aria-labelledby="limitsTitle">
+  <h2 id="limitsTitle">Three limits to remember</h2>
+  <div class="three">
+    <div><h3>Raising again isn’t success</h3><p>Weak companies can raise again, and strong ones may not need to.</p></div>
+    <div><h3>It barely worked on 2024 startups</h3><p>On 913 newer startups, it was right about 54.6% of pairs. Its small
+      lead over the simple rule could have been luck.</p></div>
+    <div><h3>Some startups never file</h3><p>They’re missing here. A later raise without a filing counts as no later raise.</p></div>
+  </div>
+  <details><summary>More limits</summary><div class="more">
+    <p><b>It’s weaker for bigger raises.</b> For startups that first raised $2 million or more, the model had no clear lead
+      over the simple rule.</p>
+    <p><b>It can’t pick investments.</b> It knows nothing about the product, the customers or the price you’d pay.</p>
+    <p><b>Some checks were added later.</b> The 95% ranges, the 36-month count and the test on raises under $2 million came
+      after we had seen the first results.</p>
+    <p><b>The filings don’t say why rates fell.</b> Other things changed in the same years, and we didn’t test them.</p>
+    <p><b>A company’s first Form D isn’t always its first raise.</b> Some raised money earlier without filing one.</p>
+    <p><b>About 7% of later raises came within 90 days and could be part of the same round.</b> Ignoring them, 28.8% of the
+      model’s top picks raised again, against 20.6% overall (added later).</p>
+  </div></details>
+</section>
+
+<section class="sheets" aria-labelledby="sheetsTitle">
+  <h2 id="sheetsTitle">Ten recent filers to read about</h2>
+  <p>The model ranked these highest of <span id="total"></span> tech startups that first filed from July to September 2026
+    and raised under $2 million. Among small raises in 2022 and 2023, 37 of 80 startups ranked this high raised
+    again. From January to September 2024, only 5 of 30 did. It’s a reading list, not a buy list. <a href="fact_sheets.pdf">Open all ten as a PDF</a></p>
+  <div class="desk"><ol class="names" id="names"></ol><article class="sheet" id="sheet" aria-live="polite"></article></div>
+</section>
+
+<section class="take" aria-labelledby="takeTitle">
+  <h2 id="takeTitle">My take</h2>
+  <div>
+    <p>I don’t believe in investing based on this list. The model ranks the data without understanding the idea of the company
+      or the people behind it. For most of them, I couldn’t really tell either whether it would be a good company or not.</p>
+    <p>One example is Quick Custom Intelligence. Using only its first filing, the model ranked it 8th of 369.
+      28 days after that filing, the company filed for another
+      <a href="https://www.sec.gov/Archives/edgar/data/2144112/000214411226000002/xslFormDX01/primary_doc.xml">$13.4 million</a>, more than the first raises of the other nine combined. So by this project’s rule,
+      the model got this one right, but partly for the wrong reason. The form says the company was formed in 2026, when the
+      business really <a href="https://www.globenewswire.com/news-release/2026/04/16/3275475/0/en/Quick-Custom-Intelligence-Marks-6-Years-of-Transforming-the-Future-of-Casino-Gaming.html">started in 2020</a>.</p>
+    <p>Although the data did give some results, it’s not enough. The idea and the people behind it matter more, and you only
+      learn that by hearing the pitch.</p>
+  </div>
+</section>
+
+<footer><p>Source: the SEC’s <a href="https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets">Form D Data Sets</a>,
+  January 2011 to September 2026. This is research, not investment advice. It scores companies, not people.</p>
+  <p><a href="https://github.com/4zr19/startup-second-raise">Second Raise on GitHub</a>. My other projects:
+    <a href="https://4zr19.github.io/vc-deal-engine/">VC Deal Engine</a> and
+    <a href="https://4zr19.github.io/vc-deal-nnue-engine/">VC Deal NNUE</a>.</p></footer>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent), N = D.n, G = D.game;
+const $ = id => document.getElementById(id);
+const pct = v => (v * 100).toFixed(1) + "%", whole = v => Math.round(v * 100) + "%";
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids); return e;
+}
+const stamp = extra => el("span", { className: "stamp " + (extra || "") }, "Raised", el("br"), "again");
+
+// Opening
+$("exact").textContent = `The exact figure is ${N.hits} of ${N.picks}, or ${pct(N.rate)} (95% range ${pct(N.low)} to ${pct(N.high)}). `
+  + `Across all ${N.tested.toLocaleString("en-US")} startups tested, ${pct(N.everyone)} did. So a first filing holds a real clue, but a weak one.`;
+$("ten").setAttribute("aria-label", "Ten small filings. Three are stamped raised again.");
+for (let i = 0; i < 10; i++) $("ten").append(el("div", { className: "mini" }, ...([1, 4, 8].includes(i) ? [stamp()] : [])));
+
+// Game
+const yes = [], no = [];
+[...G.again].forEach((c, i) => (c === "1" ? yes : no).push(i));
+const ITEMS = [["1", "Company", "company"], ["2", "Based in", "based"], ["5", "Revenue", "revenue"],
+  ["9", "What it sold", "sold"], ["11", "Smallest investment", "minimum"], ["13", "Raised so far", "raised"],
+  ["13", "Target", "target"], ["14", "Investors so far", "investors"]];
+const fact = (name, i) => G.facts[name].values[G.facts[name].codes[i]];
+const any = list => list[Math.floor(Math.random() * list.length)];
+
+// Any startup that raised again against any that didn't, all pairs equally likely.
+function draw() {
+  let a, b;
+  do { a = any(yes); b = any(no); } while (G.order[a] === G.order[b]);
+  return Math.random() < .5 ? { ids: [a, b], answer: 0 } : { ids: [b, a], answer: 1 };
+}
+let round, pair, marks;
+
+function filing(i, k) {
+  const letter = "AB"[k], h = el("h3", { textContent: "Filing " + letter, tabIndex: -1, id: "filing" + letter });
+  const pick = el("button", { type: "button", className: "button", textContent: "Pick " + letter });
+  pick.onclick = () => choose(k);
+  const row = (no, label, value) => el("div", { className: "row" }, el("span", { className: "no" }, el("span", { className: "sr", textContent: "Item " }), no),
+    el("div", {}, el("dt", { textContent: label }), el("dd", { className: "typed" }, value)));
+  const hidden = el("span", {}, el("span", { className: "hidden-name", ariaHidden: "true" }), el("span", { className: "sr", textContent: "Hidden" }));
+  const box = el("article", { className: "filing" }, el("div", { className: "tabs" }),
+    el("div", { className: "sheet" }, el("div", { className: "head" }, h, el("span", { className: "typed", textContent: "Filed " + fact("filed", i) })),
+      el("dl", { className: "rows" }, row("1", "Name", hidden), ...ITEMS.map(([n, l, f]) => row(n, l, fact(f, i)))),
+      el("div", { className: "pick" }, pick)));
+  box.setAttribute("aria-labelledby", h.id);
+  return box;
+}
+
+function say(bold, rest) { $("say").replaceChildren(el("b", { textContent: bold }), rest); }
+
+function deal() {
+  pair = draw();
+  $("table").replaceChildren(...pair.ids.map(filing));
+  $("next").disabled = true;
+  say(`Round ${round + 1} of ${N.rounds}`, "Pick the one you think raised again.");
+}
+
+function choose(k) {
+  const model = G.order[pair.ids[0]] > G.order[pair.ids[1]] ? 0 : 1, right = pair.answer;
+  marks[0].push(k === right); marks[1].push(model === right);
+  document.querySelectorAll(".filing").forEach((f, i) => {
+    if (i === k) f.querySelector(".tabs").append(el("span", { className: "tab you", textContent: "Your pick" }));
+    if (i === model) f.querySelector(".tabs").append(el("span", { className: "tab", textContent: "Model’s pick" }));
+    if (i === right) f.querySelector(".sheet").append(Object.assign(stamp("land"), { ariaHidden: "true" }));
+    f.querySelector(".pick").replaceChildren(el("div", { className: "verdict" }, i === right ? el("span", { className: "sr", textContent: "Raised again" }) : "No later raise found"));
+  });
+  const letter = "AB"[right], you = k === right, it = model === right;
+  say(you ? "You’re right." : "Not this time.", `Filing ${letter} raised again. `
+    + (it ? (you ? "The model picked it too." : "The model picked it.") : (you ? "The model picked the other one." : "The model missed it too.")));
+  tally();
+  round++;
+  $("next").textContent = round < N.rounds ? "Next pair" : "See the final score";
+  $("next").disabled = false; $("next").focus();
+}
+
+function tally() {
+  const cell = v => v === undefined ? el("td") : el("td", { className: v ? "right" : "" }, el("span", { ariaHidden: "true", textContent: v ? "\u2713" : "\u2013" }),
+    el("span", { className: "sr", textContent: v ? "right" : "wrong" }));
+  $("tally").replaceChildren(...["You", "Model"].map((name, r) => el("tr", {}, el("th", { scope: "row", textContent: name }),
+    ...Array.from({ length: N.rounds }, (_, i) => cell(marks[r][i])), el("td", { textContent: marks[r].filter(Boolean).length }))));
+}
+
+function finish() {
+  const [you, model] = marks.map(m => m.filter(Boolean).length);
+  const title = el("h3", { tabIndex: -1, textContent: `You ${you}, model ${model}.` });
+  const again = el("button", { type: "button", className: "button", textContent: "Play again" });
+  again.onclick = () => { start(); $("filingA").focus({ preventScroll: true }); toTop(); };
+  $("table").replaceChildren(el("div", { className: "sheet score" }, title,
+    el("p", { textContent: you > model ? "You beat the model this time." : you < model ? "The model won this time." : "It’s a tie." }),
+    el("p", { textContent: `Ten rounds is mostly luck. Someone flipping a coin would beat the model about ${whole(N.coinWins)} of the time and tie it about ${whole(N.coinTies)} of the time.` }),
+    el("p", { textContent: `Over every possible pair from the ${N.tested.toLocaleString("en-US")} test startups, the model picks the right one ${pct(N.pairRight)} of the time. A coin flip gets 50%.` }), again));
+  say("That’s all ten.", "Every round is filled in below.");
+  $("next").hidden = true;
+  title.focus({ preventScroll: true }); toTop();
+}
+
+// Bring the sheets back into view only if they have scrolled off the top.
+function toTop() { if ($("table").getBoundingClientRect().top < 0) $("table").scrollIntoView(); }
+$("next").onclick = () => {
+  if (round < N.rounds) { deal(); $("filingA").focus({ preventScroll: true }); toTop(); } else finish();
+};
+function start() { $("next").hidden = false; round = 0; marks = [[], []]; tally(); deal(); }
+$("tallyHead").append(el("tr", {}, el("th", {}, el("span", { className: "sr", textContent: "Player" })),
+  ...Array.from({ length: N.rounds }, (_, i) => el("th", { scope: "col", textContent: i + 1 })),
+  el("th", { scope: "col" }, el("span", { className: "sr", textContent: "Total" }))));
+start();
+
+// Results: switching methods stamps the pile again
+const M = D.methods;
+for (let i = 0; i < N.picks; i++) {
+  const leaf = el("div", { className: "leaf" });
+  leaf.style.setProperty("--tilt", ((i * 37) % 11 - 5) * 1.5 + "deg");
+  leaf.style.setProperty("--slip", `${(i * 23) % 7 - 3}px ${(i * 41) % 7 - 3}px`);
+  leaf.style.setProperty("--wait", i * 5 + "ms");
+  $("pile").append(leaf);
+}
+function pick(i) {
+  const m = M[i], extra = m.hits - M[0].hits, leaves = [...$("pile").children];
+  $("count").textContent = `${i < 2 ? "About " : ""}${m.hits} of ${N.picks} raised again`;
+  $("compare").textContent = i === 0 ? `That’s ${pct(m.rate)}, the rate for the whole test group.`
+    : `That’s ${pct(m.rate)} (95% range ${pct(m.low)} to ${pct(m.high)}), or ${extra} more than guessing. In a pair like the ones above, it’s right ${pct(m.pair)} of the time.`;
+  leaves.forEach(l => l.classList.remove("on"));
+  void $("pile").offsetWidth;  // lets the stamps land again
+  leaves.forEach((l, n) => l.classList.toggle("on", n < m.hits));
+}
+M.forEach((m, i) => {
+  const box = el("input", { type: "radio", name: "method", checked: i === 2 });
+  box.onchange = () => { $("pile").classList.add("live"); pick(i); };
+  $("ask").append(el("label", {}, box, m.name));
+});
+pick(2);
+
+$("ledger").append(...D.details.map(d => el("tr", {}, el("td", { textContent: d.item }),
+  el("td", { className: "num", textContent: d.moreRate.toFixed(1) + "%" }), el("td", { textContent: d.more }),
+  el("td", { className: "num", textContent: d.lessRate.toFixed(1) + "%" }), el("td", { textContent: d.less }))));
+
+// Years
+const Y = D.years, NS = "http://www.w3.org/2000/svg";
+function svg(tag, props = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in props) e.setAttribute(k, props[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+$("chartNote").textContent = `Within 36 months, ${Y.early}% of 2016 to 2019 startups raised again, against ${Y.late}% of 2022 and 2023 startups. `
+  + `That gap is ${Y.gap[1]} points. After 24 months it was ${Y.gap[0]}.`;
+function drawYears() {
+  const W = $("chart").clientWidth, small = W < 700, H = small ? 290 : 370, left = small ? 30 : 44, col = (W - left) / 8;
+  const y = v => 14 + (50 - v) / 33 * (H - 44), x = i => left + col * (i + .5), off = small ? 7 : 13;
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label":
+    "Share of startups that raised again, by year of first filing. " + $("chartNote").textContent });
+  for (const v of [20, 30, 40, 50]) s.append(svg("line", { x1: left, x2: W, y1: y(v), y2: y(v), stroke: "#cbd3da" }),
+    svg("text", { x: 0, y: y(v) + 5, class: "faint", "font-size": 13 }, v + "%"));
+  const line = (key, dx, color) => s.append(svg("polyline", { points: Y.rows.map((r, i) => `${x(i) + dx},${y(r[key][0])}`).join(" "),
+    fill: "none", stroke: color, "stroke-width": 2 }));
+  line("m36", off, "#15191c"); line("m24", -off, "#b3191f");
+  Y.rows.forEach((r, i) => {
+    for (const [key, dx, dot] of [["m24", -off, { fill: "#b3191f" }], ["m36", off, { fill: "#f4f6f8", stroke: "#15191c", "stroke-width": 3 }]]) {
+      const [v, lo, hi] = r[key], cx = x(i) + dx;
+      s.append(svg("line", { x1: cx, x2: cx, y1: y(lo), y2: y(hi), stroke: "#48535b", "stroke-width": 1.5 }),
+        svg("circle", { cx, cy: y(v), r: small ? 5 : 7, ...dot }));
+      if (!small || [0, 4, 6].includes(i)) s.append(svg("text", { x: cx, y: key === "m24" ? y(lo) + 18 : y(hi) - 8, "text-anchor": "middle",
+        "font-size": small ? 13 : 16, class: "bold" }, small ? Math.round(v) + "%" : v.toFixed(1) + "%"));
+    }
+    s.append(svg("text", { x: x(i), y: H - 6, "text-anchor": "middle", "font-size": small ? 13 : 16 }, small ? "\u2019" + r.year.slice(2) : r.year));
+    const hit = svg("rect", { x: x(i) - col / 2, y: 0, width: col, height: H, fill: "transparent" });
+    hit.addEventListener("pointermove", () => tip(r, x(i), W)); hit.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+    s.append(hit);
+  });
+  if (!small) {  // the space above 2022 and 2023 is empty, so the finding goes there
+    const x0 = x(6) - col / 2 + 8, x1 = W;
+    s.append(svg("line", { x1: x(0) - col / 2, x2: x(3) + col / 2, y1: y(Y.early), y2: y(Y.early), stroke: "#15191c", "stroke-width": 1.5, "stroke-dasharray": "2 5" }),
+      svg("line", { x1: x(3) + col / 2, x2: x1, y1: y(Y.early), y2: y(Y.early), stroke: "#15191c", "stroke-width": 1.5, "stroke-dasharray": "2 5" }),
+      svg("line", { x1: x1 - 6, x2: x1 - 6, y1: y(Y.early), y2: y(Y.late), stroke: "#15191c", "stroke-width": 2 }),
+      svg("line", { x1: x1 - 12, x2: x1, y1: y(Y.late), y2: y(Y.late), stroke: "#15191c", "stroke-width": 2 }));
+    [`${Y.gap[1]} points lower`, "than 2016 to 2019 startups", `after 36 months. It was ${Y.gap[0]}`, "after 24, so the gap didn’t close."]
+      .forEach((words, k) => s.append(svg("text", { x: x0, y: y(Y.early) - 72 + k * 19 - (k ? 0 : 4), "font-size": k ? 15 : 21, class: k ? "" : "bold" }, words)));
+    s.append(svg("text", { x: x(0) - col / 2 + 4, y: y(50) + 24, "font-size": 15 }, `Dotted line: ${Y.early}%, the 36-month`),
+      svg("text", { x: x(0) - col / 2 + 4, y: y(50) + 43, "font-size": 15 }, "average for 2016 to 2019"));
+  }
+  $("chart").querySelector("svg")?.remove(); $("chart").prepend(s);
+
+  const h = small ? 104 : 112, top = Math.max(...Y.rows.map(r => r.funding));
+  const f = svg("svg", { viewBox: `0 0 ${W} ${h}`, height: h, role: "img", "aria-label": "US venture funding by year, in billions of dollars: "
+    + Y.rows.map(r => `${r.year}, ${r.funding}`).join("; ") });
+  Y.rows.forEach((r, i) => {
+    const tall = r.funding / top * (h - 46), wide = Math.min(col * .56, 60);
+    f.append(svg("rect", { x: x(i) - wide / 2, y: h - 22 - tall, width: wide, height: tall, fill: "#8593a0" }),
+      svg("text", { x: x(i), y: h - 28 - tall, "text-anchor": "middle", "font-size": small ? 13 : 15 }, "$" + Math.round(r.funding)),
+      svg("text", { x: x(i), y: h - 5, "text-anchor": "middle", class: "faint", "font-size": small ? 13 : 15 }, small ? "\u2019" + r.year.slice(2) : r.year));
+  });
+  $("funding").replaceChildren(f);
+}
+const span = v => `${v[0].toFixed(1)}% (${v[1].toFixed(1)}% to ${v[2].toFixed(1)}%)`;
+function tip(r, at, W) {
+  const t = $("tip");
+  t.replaceChildren(el("b", { textContent: `${r.year}: ${r.startups.toLocaleString("en-US")} startups` }), el("br"), "24 months: " + span(r.m24), el("br"), "36 months: " + span(r.m36));
+  t.hidden = false; t.style.top = "0"; t.style.left = Math.max(0, Math.min(at - 107, W - 214)) + "px";
+}
+let drawn = 0;
+new ResizeObserver(() => { const w = $("chart").clientWidth; if (w !== drawn) { drawn = w; drawYears(); } }).observe($("chart"));
+const heads = ["First filed", "Startups", "Within 24 months", "Within 36 months", "US venture funding"];
+// Roles are spelled out because the phone layout would otherwise stop this being read as a table.
+const cells = (tag, list) => { const r = el("tr", { role: "row" }, ...list.map((v, i) => {
+  const c = el(tag, { textContent: v, role: tag === "th" ? "columnheader" : "cell" }); c.dataset.label = heads[i]; return c; })); return r; };
+$("yearTable").append(el("table", { role: "table" }, el("thead", {}, cells("th", heads)),
+  el("tbody", {}, ...Y.rows.map(r => cells("td", [r.year === "2023" ? "2023, Jan to Sep" : r.year, r.startups.toLocaleString("en-US"), span(r.m24), span(r.m36), `$${r.funding.toFixed(1)} billion`])))));
+
+// Fact sheets
+const C = D.companies, joined = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a.at(-1);
+$("total").textContent = C.total;
+function show(k) {
+  const c = C.list[k];
+  [...$("names").querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+  const cell = ([label, value, item]) => el("div", {},
+    el("dt", {}, ...(item ? [el("b", {}, el("span", { className: "sr", textContent: "Item " }), item)] : []), label), el("dd", { className: "typed", textContent: value }));
+  // The rows that hardly differ between companies are folded away.
+  const folded = ["Industry box ticked", "Legal basis", "Smallest investment", "Sales and finder's fees"];
+  const lay = facts => {  // long answers get a full row at the end; the last short one fills its row
+    const short = facts.filter(f => f[1].length <= 58).map(cell), long = facts.filter(f => f[1].length > 58).map(cell);
+    const across = innerWidth > 560 ? 3 : 2, over = short.length % across;
+    if (over) short.at(-1).className = over === 1 ? "last-0" : "last-2";
+    long.forEach(d => { d.className = "long"; });
+    return el("dl", { className: "rest" }, ...short, ...long);
+  };
+  const more = el("details", {}, el("summary", { textContent: "More from this form" }), lay(c.facts.filter(f => folded.includes(f[0]))));
+  $("sheet").replaceChildren(
+    el("div", { className: "form-head" }, el("h3", { textContent: c.name }), el("a", { href: c.link, textContent: "See the filing on sec.gov" })),
+    el("dl", { className: "big" }, ...c.top.map(cell)), lay(c.facts.filter(f => !folded.includes(f[0]))), more,
+    el("div", { className: "why" },
+      ...(c.later ? [el("p", {}, el("a", { href: c.later[1], textContent: c.later[0].split(" on ")[0] }), " on " + c.later[0].split(" on ").slice(1).join(" on ").replace("'", "\u2019"))] : []),
+      el("p", {}, el("b", { textContent: `Why it ranked ${k + 1} of ${C.total}. ` }), `Pushed up most by ${joined(c.up)}. `
+        + (c.down.length ? `Pushed down by ${joined(c.down)}.` : "Nothing pushed it down noticeably."))));
+}
+C.list.forEach((c, k) => {
+  const b = el("button", { type: "button" }, el("span", { textContent: k + 1 }), el("span", { textContent: c.name }));
+  b.onclick = () => { show(k); if (innerWidth <= 900) $("sheet").scrollIntoView(); };
+  $("names").append(el("li", {}, b));
+});
+show(0);
+</script>
+</body>
+</html>

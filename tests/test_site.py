@@ -135,6 +135,9 @@ check("in December 2026, using only each startup's first filing" in " ".join(rea
       and "isn't a prediction made in advance" in " ".join(readme.split()), "README says when and how the list was ranked")
 
 # Works if the folder is published on its own
+flow = (ROOT / ".github" / "workflows" / "publish-site.yml").read_text(encoding="utf-8")
+check(re.findall(r"website/(\S+)", flow.split("run: |")[1].split("- name")[0]) == ["index.html", "fact_sheets.pdf"],
+      "the publishing setup copies the page and the PDF, nothing else")
 local = [x for x in links if not x.startswith(("https://", "#"))]
 check(local == ["fact_sheets.pdf"] and all((SITE / x).is_file() for x in local), f"links inside the folder: {local}")
 check((SITE / "fact_sheets.pdf").read_bytes() == (ROOT / "reports/fact_sheets/Top10_Fact_Sheets.pdf").read_bytes()

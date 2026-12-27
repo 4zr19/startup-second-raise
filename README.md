@@ -115,4 +115,8 @@ Then run these in order, each with `.\.venv\Scripts\python.exe`:
 | Make the fact sheets | `scripts/phase5_sheets.py`, then `scripts/make_pdf.ps1` (needs Microsoft Word) |
 | Build the website | `website/build.py`, then open `website/index.html` |
 
+GitHub publishes the site from `website/` using
+[.github/workflows/publish-site.yml](.github/workflows/publish-site.yml), which copies only the page
+and the PDF.
+
 The checks are in `tests/`. Run each one the same way, for example `tests/test_phase2.py`.
