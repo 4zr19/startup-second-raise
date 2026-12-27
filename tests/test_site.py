@@ -100,8 +100,8 @@ the company or the people behind it. For most of them, I couldn't really tell ei
 or not. One example is Quick Custom Intelligence. Using only its first filing, the model ranked it 8th of 369.
 28 days after that filing, the company filed for another
 $13.4 million, more than the first raises of the other nine combined. So by this project's rule, the model got this one
-right, but partly for the wrong reason. The form says the company was formed in 2026, when the business really started in
-2020. Although the data did give some results, it's not enough. The idea and the people behind it matter more, and you
+right, but partly for the wrong reason. The form says the company was formed in 2026, but that's the new corporation. It
+used to be an LLC, and the business really started in 2020. Although the data did give some results, it's not enough. The idea and the people behind it matter more, and you
 only learn that by hearing the pitch."""
 plain = re.sub(r"\s+([,.])", r"\1", visible.replace("\u2019", "'"))
 check(" ".join(TAKE.split()) in plain, "My take matches the approved text word for word")
@@ -110,7 +110,7 @@ raised = listed.TOTALAMOUNTSOLD.astype(float)
 qci = listed.CIK.astype(int) == 2144112
 check(int(listed.RANK[qci].iloc[0]) == 8 and raised[~qci].sum() == 5_580_000 < 13_382_776,
       "ranked 8th, and the other nine add up to $5,580,000, less than $13,382,776")
-check(re.search(r'000214411226000002/[^"]*">\$13\.4 million<', page) and re.search(r'globenewswire[^"]*">started in 2020<', page),
+check(re.search(r'000214411226000002/[^"]*">\$13\.4 million<', page) and re.search(r'globenewswire[^"]*/2026/04/16/3275475/[^"]*">started in 2020<', page),
       "$13.4 million and 2020 link to their sources")
 later = [c for c in C if c["later"]]
 check([c["name"] for c in later] == ["Quick Custom Intelligence, Inc."] and later[0]["later"][0] ==
